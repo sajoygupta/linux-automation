@@ -1,0 +1,29 @@
+nohup: ignoring input
+ts=2026-08-19T12:20:11.016Z caller=main.go:573 level=info msg="No time or size retention was set so using the default time retention" duration=15d
+ts=2026-08-19T12:20:11.016Z caller=main.go:617 level=info msg="Starting Prometheus Server" mode=server version="(version=2.51.0, branch=HEAD, revision=c05c15512acb675e3f6cd662a6727854e93fc024)"
+ts=2026-08-19T12:20:11.016Z caller=main.go:622 level=info build_context="(go=go1.22.1, platform=linux/amd64, user=root@b5723e458358, date=20240319-10:54:45, tags=netgo,builtinassets,stringlabels)"
+ts=2026-08-19T12:20:11.016Z caller=main.go:623 level=info host_details="(Linux 4.18.0-513.9.1.el8_9.x86_64 #1 SMP Sat Dec 2 05:23:44 EST 2023 x86_64 sajoygupta (none))"
+ts=2026-08-19T12:20:11.016Z caller=main.go:624 level=info fd_limits="(soft=262144, hard=262144)"
+ts=2026-08-19T12:20:11.016Z caller=main.go:625 level=info vm_limits="(soft=unlimited, hard=unlimited)"
+ts=2026-08-19T12:20:11.020Z caller=web.go:568 level=info component=web msg="Start listening for connections" address=0.0.0.0:9090
+ts=2026-08-19T12:20:11.021Z caller=main.go:1129 level=info msg="Starting TSDB ..."
+ts=2026-08-19T12:20:11.021Z caller=repair.go:56 level=info component=tsdb msg="Found healthy block" mint=1787119213952 maxt=1787126400000 ulid=01M0CKZTTZ0XNXK12NVSVDZEB1
+ts=2026-08-19T12:20:11.021Z caller=repair.go:56 level=info component=tsdb msg="Found healthy block" mint=1787126400000 maxt=1787133600000 ulid=01M0CV19NCP729M2R049SC97D9
+ts=2026-08-19T12:20:11.021Z caller=repair.go:56 level=info component=tsdb msg="Found healthy block" mint=1787065814541 maxt=1787119200000 ulid=01M0CV19V3WTXQSQPAQ0QH9TEW
+ts=2026-08-19T12:20:11.022Z caller=tls_config.go:313 level=info component=web msg="Listening on" address=[::]:9090
+ts=2026-08-19T12:20:11.022Z caller=tls_config.go:316 level=info component=web msg="TLS is disabled." http2=false address=[::]:9090
+ts=2026-08-19T12:20:11.026Z caller=head.go:616 level=info component=tsdb msg="Replaying on-disk memory mappable chunks if any"
+ts=2026-08-19T12:20:11.028Z caller=head.go:698 level=info component=tsdb msg="On-disk memory mappable chunks replay completed" duration=2.169693ms
+ts=2026-08-19T12:20:11.028Z caller=head.go:706 level=info component=tsdb msg="Replaying WAL, this may take a while"
+ts=2026-08-19T12:20:11.034Z caller=head.go:743 level=info component=tsdb msg="WAL checkpoint loaded"
+ts=2026-08-19T12:20:11.083Z caller=head.go:778 level=info component=tsdb msg="WAL segment loaded" segment=10 maxSegment=13
+ts=2026-08-19T12:20:11.085Z caller=head.go:778 level=info component=tsdb msg="WAL segment loaded" segment=11 maxSegment=13
+ts=2026-08-19T12:20:11.170Z caller=head.go:778 level=info component=tsdb msg="WAL segment loaded" segment=12 maxSegment=13
+ts=2026-08-19T12:20:11.170Z caller=head.go:778 level=info component=tsdb msg="WAL segment loaded" segment=13 maxSegment=13
+ts=2026-08-19T12:20:11.170Z caller=head.go:815 level=info component=tsdb msg="WAL replay completed" checkpoint_replay_duration=5.998175ms wal_replay_duration=136.574727ms wbl_replay_duration=144ns total_replay_duration=144.780606ms
+ts=2026-08-19T12:20:11.173Z caller=main.go:1150 level=info fs_type=EXT4_SUPER_MAGIC
+ts=2026-08-19T12:20:11.173Z caller=main.go:1153 level=info msg="TSDB started"
+ts=2026-08-19T12:20:11.173Z caller=main.go:1335 level=info msg="Loading configuration file" filename=prometheus.yml
+ts=2026-08-19T12:20:11.175Z caller=main.go:1372 level=info msg="Completed loading of configuration file" filename=prometheus.yml totalDuration=2.115651ms db_storage=1.255µs remote_storage=5.058µs web_handler=527ns query_engine=766ns scrape=250.138µs scrape_sd=49.192µs notify=32.184µs notify_sd=9.853µs rules=1.468254ms tracing=10.743µs
+ts=2026-08-19T12:20:11.175Z caller=main.go:1114 level=info msg="Server is ready to receive web requests."
+ts=2026-08-19T12:20:11.176Z caller=manager.go:163 level=info component="rule manager" msg="Starting rule manager..."

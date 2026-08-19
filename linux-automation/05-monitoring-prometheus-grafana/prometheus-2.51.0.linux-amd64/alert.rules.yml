@@ -1,0 +1,52 @@
+groups:
+  - name: node_alerts
+    rules:
+      # ১. সার্ভার ডাউন হলে অ্যালার্ট
+      - alert: InstanceDown
+        expr: up == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Instance {{ $labels.instance }} is DOWN"
+          description: "Node Exporter on {{ $labels.instance }} is down."
+
+      # ২. সার্ভার রিবুট (Reboot) হলে অ্যালার্ট
+      - alert: ServerRebooted
+        expr: node_time_seconds - node_boot_time_seconds < 300
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Server Rebooted: {{ $labels.instance }}"
+          description: "Server {{ $labels.instance }} was rebooted less than 5 minutes ago."
+
+      # ৩. RAM ব্যবহার ৫০% এর বেশি হলে অ্যালার্ট
+      - alert: HighMemoryUsage
+        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes * 100 > 50
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Memory Usage on {{ $labels.instance }}"
+          description: "RAM usage is above 50% (Current value: {{ $value | printf \"%.2f\" }}%)"
+
+      # ৪. CPU ব্যবহার ৭০% এর বেশি হলে অ্যালার্ট
+      - alert: HighCpuUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 70
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU Usage on {{ $labels.instance }}"
+          description: "CPU usage is above 70% (Current value: {{ $value | printf \"%.2f\" }}%)"
+
+      # ৫. ডিস্ক স্পেস ৮০% এর বেশি ব্যবহার হলে অ্যালার্ট
+      - alert: HighDiskUsage
+        expr: (node_filesystem_size_bytes{fstype!=""} - node_filesystem_free_bytes{fstype!=""}) / node_filesystem_size_bytes{fstype!=""} * 100 > 80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Disk Usage on {{ $labels.instance }}"
+          description: "Disk usage is above 80% on mount {{ $labels.mountpoint }}"

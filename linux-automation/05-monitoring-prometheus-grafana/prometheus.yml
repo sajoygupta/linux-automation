@@ -4,4 +4,6 @@ global:
 scrape_configs:
   - job_name: 'node_exporter'
     static_configs:
-      - targets: ['localhost:9100'] # Node Exporter Port
+      - targets:
+          - 'localhost:9100'
+          - '115.187.18.151:9100'
