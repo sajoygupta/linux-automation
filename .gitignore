@@ -25,3 +25,16 @@ promtool
 alertmanager
 amtool
 node_exporter
+.bash_logout
+.bash_profile
+.bashrc
+.cshrc
+.tcshrc
+.wget-hsts
+anaconda-ks.cfg
+alertmanager.yml
+**/alertmanager.yml
+prometheus.yml
+**/prometheus.yml
+prometheus.log
+s -lntp | grep ':9093'
