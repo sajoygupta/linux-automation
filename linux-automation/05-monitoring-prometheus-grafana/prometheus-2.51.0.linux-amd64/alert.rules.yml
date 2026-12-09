@@ -23,13 +23,13 @@ groups:
 
       # ৩. RAM ব্যবহার ৫০% এর বেশি হলে অ্যালার্ট
       - alert: HighMemoryUsage
-        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes * 100 > 50
+        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes * 100 > 60
         for: 1m
         labels:
           severity: warning
         annotations:
           summary: "High Memory Usage on {{ $labels.instance }}"
-          description: "RAM usage is above 50% (Current value: {{ $value | printf \"%.2f\" }}%)"
+          description: "RAM usage is above 60% (Current value: {{ $value | printf \"%.2f\" }}%)"
 
       # ৪. CPU ব্যবহার ৭০% এর বেশি হলে অ্যালার্ট
       - alert: HighCpuUsage
